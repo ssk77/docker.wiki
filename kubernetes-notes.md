@@ -136,104 +136,157 @@ Kubernetes is a platform for managing containerized workloads. Kubernetes orches
 
 **Nodes**
 
-kubectl get no
-kubectl get no -o wide
-kubectl describe no
-kubectl get no -o yaml
-kubectl get node --selector=[label _name]
-kubectl get nodes -o jsonpath='{.items[*].status.addresses [?(@.type=="External IP")].address}'
-kubectl top node [node_name]
+> kubectl get no
+
+> kubectl get no -o wide
+
+> kubectl describe no
+
+> kubectl get no -o yaml
+
+> kubectl get node --selector=[label _name]
+
+> kubectl get nodes -o jsonpath='{.items[*].status.addresses [?(@.type=="External IP")].address}'
+
+> kubectl top node [node_name]
 
 **Pods**
 
-kubectl get po
-kubectl get po -o wide
-kubectl describe po
-kubectl get po --show-labels
-kubectl get po -l app=nginx
-kubectl get po -o yaml
-kubectl get pod [pod_name] -o yaml --export
-kubectl get pod [pod_name] -o yaml --export > nameoffile.yaml
-kubectl get pods --field-selector status.phase=Running Namespaces
-kubectl get ns
-kubectl get ns -o yaml
-kubectl describe ns
+> kubectl get po
+
+> kubectl get po -o wide
+
+> kubectl describe po
+
+> kubectl get po --show-labels
+
+> kubectl get po -l app=nginx
+
+> kubectl get po -o yaml
+
+> kubectl get pod [pod_name] -o yaml --export
+
+> kubectl get pod [pod_name] -o yaml --export > nameoffile.yaml
+
+> kubectl get pods --field-selector status.phase=Running Namespaces
+
+> kubectl get ns
+
+> kubectl get ns -o yaml
+
+> kubectl describe ns
 
 **Deployments**
 
 kubectl get deploy
+
 kubectl describe deploy
+
 kubectl get deploy -o wide
+
 kubectl get deploy -o yaml
+
 
 **Services**
 
 kubectl get svc
+
 kubectl describe svc
+
 kubectl get svc -o wide
+
 kubectl get svc -o yaml
+
 kubectl get svc --show-labels
 
 **DaemonSets**
 
 kubectl get ds
+
 kubectl get ds --all-namespaces
+
 kubectl describe ds [daemonset_name] -n [namespace_name]
+
 kubectl get ds [ds_name] -n[ns_name] -o yaml Events
+
 kubectl get events
+
 kubectl get events -n kube-system
+
 kubectl get events -w Logs
+
 kubectl logs [pod_name]
+
 kubectl logs --since=1h [pod_name]
+
 kubectl logs --tail =20 [pod_name]
+
 kubectl logs -f -c [container_name] [pod_name]
+
 kubectl logs [pod_name] > pod.log
+
 
 **ServiceAccounts**
 
 kubectl get sa
+
 kubectl get sa - o yaml
+
 kubectl get serviceaccounts default -o yaml > ./sa.yaml
+
 kubectl replace serviceaccount default -f ./sa.yaml
+
 
 **ReplicaSets**
 
 kubectl get rs
+
 kubectl describe rs
+
 kubectl get rs -o wide
+
 kubectl get rs -o yaml
+
 
 **Roles**
 
 kubectl get roles --all-namespaces
+
 kubectl get roles --all-namespaces -o yaml
 
 **Secrets**
 
-$ kubectl get secrets
-$ kubectl get secrets --all-namespaces
-$ kubectl get secrets -o yaml
+kubectl get secrets
+
+kubectl get secrets --all-namespaces
+
+kubectl get secrets -o yaml
 
 **ConfigMaps**
 
-$ kubectl get cm
-$ kubectl get cm --all-namespaces
-$ kubectl get cm --all-namespaces -o yaml
+kubectl get cm
+
+kubectl get cm --all-namespaces
+
+kubectl get cm --all-namespaces -o yaml
 
 **Ingress**
 
-$ kubectl get ing
-$ kubectl get ing --all-namespaces
+kubectl get ing
+
+kubectl get ing --all-namespaces
 
 **PersistentVolume**
 
-$ kubectl get pv
-$ kubectl describe pv
+kubectl get pv
+
+kubectl describe pv
 
 **PersistentVolumeClaim**
 
-$ kubectl get pvc
-$ kubectl describe pvc
+kubectl get pvc
+
+kubectl describe pvc
 
 
 ***
@@ -242,22 +295,34 @@ $ kubectl describe pvc
 **Cluster Introspection**
 
 kubectl get services                # List all services 
+
 kubectl get pods                    # List all pods
+
 kubectl get nodes -w                # Watch nodes continuously
+
 kubectl version                     # Get version information
+
 kubectl cluster-info                # Get cluster information
+
 kubectl config view                 # Get the configuration
+
 kubectl describe node <node>        # Output information about a node
 
 
 **Pod and Container Introspection**
 
 kubectl get pods                         # List the current pods
+
 kubectl describe pod <name>              # Describe pod <name>
+
 kubectl get rc                           # List the replication controllers
+
 kubectl get rc --namespace="<namespace>" # List the replication controllers in <namespace>
+
 kubectl describe rc <name>               # Describe replication controller <name>
+
 kubectl get svc                          # List the services
+
 kubectl describe svc <name>              # Describe service <name>
 
 
@@ -279,9 +344,13 @@ kubectl expose rc <name> --port=<external> --target-port=<internal> # Map port <
 **Stopping Kubernetes**
 
 kubectl delete pod <name>                                         # Delete pod <name>
+
 kubectl delete rc <name>                                          # Delete replication controller <name>
+
 kubectl delete svc <name>                                         # Delete service <name>
+
 kubectl drain <n> --delete-local-data --force --ignore-daemonsets # Stop all pods on <n>
+
 kubectl delete node <name>                                        # Remove <node> from the cluster
 
 
@@ -294,16 +363,22 @@ kubectl logs -f <name> [-c <$container>]           # Get logs from service <name
                                                    # selecting container <$container>
 
 watch -n 2 cat /var/log/kublet.log                 # Watch the Kublet logs
+
 kubectl top node                                   # Show metrics for nodes
+
 kubectl top pod                                    # Show metrics for pods
 
 
 **Administration**
 
 kubeadm init                                              # Initialize your master node
+
 kubeadm join --token <token> <master-ip>:<master-port>    # Join a node to your Kubernetes cluster
+
 kubectl create namespace <namespace>                      # Create namespace <name>
+
 kubectl taint nodes --all node-role.kubernetes.io/master- # Allow Kubernetes master nodes to run pods
+
 kubeadm reset                                             # Reset current state
 
 kubectl get secrets                                       # List all secrets
@@ -314,41 +389,50 @@ kubectl get secrets                                       # List all secrets
 
 **Kubectl Autocomplete**
 
-$ source <(kubectl completion bash) # setup autocomplete in bash, bash-completion package should be installed first.
-$ source <(kubectl completion zsh)  # setup autocomplete in zsh
+source <(kubectl completion bash) # setup autocomplete in bash, bash-completion package should be installed first.
+
+source <(kubectl completion zsh)  # setup autocomplete in zsh
 
 **Kubectl Context and Configuration**
 
 Set which Kubernetes cluster kubectl communicates with and modify configuration information. See Authenticating Across Clusters with kubeconfig documentation for detailed config file information.
 
-$ kubectl config view # Show Merged kubeconfig settings.
+kubectl config view # Show Merged kubeconfig settings.
 
 **use multiple kubeconfig files at the same time and view merged config**
-$ KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 kubectl config view
+
+KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 kubectl config view
 
 **# Get the password for the e2e user**
-$ kubectl config view -o jsonpath='{.users[?(@.name == "e2e")].user.password}'
+kubectl config view -o jsonpath='{.users[?(@.name == "e2e")].user.password}'
 
-$ kubectl config current-context              # Display the current-context
-$ kubectl config use-context my-cluster-name  # set the default context to my-cluster-name
+kubectl config current-context              # Display the current-context
+
+kubectl config use-context my-cluster-name  # set the default context to my-cluster-name
 
 **# add a new cluster to your kubeconf that supports basic auth**
-$ kubectl config set-credentials kubeuser/foo.kubernetes.com --username=kubeuser --password=kubepassword
+
+kubectl config set-credentials kubeuser/foo.kubernetes.com --username=kubeuser --password=kubepassword
 
 **# set a context utilizing a specific username and namespace.**
-$ kubectl config set-context gce --user=cluster-admin --namespace=foo \
+kubectl config set-context gce --user=cluster-admin --namespace=foo \
   && kubectl config use-context gce
 
 **Creating Objects**
 
 Kubernetes manifests can be defined in json or yaml. The file extension .yaml, .yml, and .json can be used.
 
-$ kubectl create -f ./my-manifest.yaml           # create resource(s)
-$ kubectl create -f ./my1.yaml -f ./my2.yaml     # create from multiple files
-$ kubectl create -f ./dir                        # create resource(s) in all manifest files in dir
-$ kubectl create -f https://git.io/vPieo         # create resource(s) from url
-$ kubectl run nginx --image=nginx                # start a single instance of nginx
-$ kubectl explain pods,svc                       # get the documentation for pod and svc manifests
+kubectl create -f ./my-manifest.yaml           # create resource(s)
+
+kubectl create -f ./my1.yaml -f ./my2.yaml     # create from multiple files
+
+kubectl create -f ./dir                        # create resource(s) in all manifest files in dir
+
+kubectl create -f https://git.io/vPieo         # create resource(s) from url
+
+kubectl run nginx --image=nginx                # start a single instance of nginx
+
+kubectl explain pods,svc                       # get the documentation for pod and svc manifests
 
 
 **# Create multiple YAML objects from stdin**
@@ -399,12 +483,16 @@ EOF
 
 _**# Get commands with basic output**_
 $ kubectl get services                          # List all services in the namespace
+
 $ kubectl get pods --all-namespaces             # List all pods in all namespaces
+
 $ kubectl get pods -o wide                      # List all pods in the namespace, with more details
+
 $ kubectl get deployment my-dep                 # List a particular deployment
 
 _**# Describe commands with verbose output**_
 $ kubectl describe nodes my-node
+
 $ kubectl describe pods my-pod
 
 $ kubectl get services --sort-by=.metadata.name # List Services Sorted by Name
@@ -431,9 +519,13 @@ $ JSONPATH='{range .items[*]}{@.metadata.name}:{range @.status.conditions[*]}{@.
 _**Updating Resources**_
 
 $ kubectl rolling-update frontend-v1 -f frontend-v2.json           # Rolling update pods of frontend-v1
+
 $ kubectl rolling-update frontend-v1 frontend-v2 --image=image:v2  # Change the name of the resource and update the image
+
 $ kubectl rolling-update frontend --image=image:v2                 # Update the pods image of frontend
+
 $ kubectl rolling-update frontend-v1 frontend-v2 --rollback        # Abort existing rollout in progress
+
 $ cat pod.json | kubectl replace -f -                              # Replace a pod based on the JSON passed into stdin
 
 _**# Force replace, delete and then re-create the resource. Will cause a service outage.**_
@@ -446,7 +538,9 @@ $ kubectl expose rc nginx --port=80 --target-port=8000
 $ kubectl get pod mypod -o yaml | sed 's/\(image: myimage\):.*$/\1:v4/' | kubectl replace -f -
 
 $ kubectl label pods my-pod new-label=awesome                      # Add a Label
+
 $ kubectl annotate pods my-pod icon-url=http://goo.gl/XXBTWq       # Add an annotation
+
 $ kubectl autoscale deployment foo --min=2 --max=10                # Auto scale a deployment "foo"
 
 
@@ -465,41 +559,63 @@ $ kubectl patch pod valid-pod --type='json' -p='[{"op": "replace", "path": "/spe
 _**The edit any API resource in an editor.**_
 
 $ kubectl edit svc/docker-registry                      # Edit the service named docker-registry
+
 $ KUBE_EDITOR="nano" kubectl edit svc/docker-registry   # Use an alternative editor
 
 **Scaling Resources**
 $ kubectl scale --replicas=3 rs/foo                                 # Scale a replicaset named 'foo' to 3
+
 $ kubectl scale --replicas=3 -f foo.yaml                            # Scale a resource specified in "foo.yaml" to 3
+
 $ kubectl scale --current-replicas=2 --replicas=3 deployment/mysql  # If the deployment named mysql's current size is 2, scale mysql to 3
+
 $ kubectl scale --replicas=5 rc/foo rc/bar rc/baz                   # Scale multiple replication controllers
 
 **Deleting Resources**
 $ kubectl delete -f ./pod.json                      # Delete a pod using the type and name specified in pod.json
+
 $ kubectl delete pod,service baz foo                # Delete pods and services with same names "baz" and "foo"
+
 $ kubectl delete pods,services -l name=myLabel      # Delete pods and services with label name=myLabel
+
 $ kubectl -n my-ns delete po,svc --all              # Delete all pods and services in namespace my-ns
 
 **Interacting with running Pods**
 $ kubectl logs my-pod                                 # dump pod logs (stdout)
+
 $ kubectl logs my-pod -c my-container                 # dump pod container logs (stdout, multi-container case)
+
 $ kubectl logs -f my-pod                              # stream pod logs (stdout)
+
 $ kubectl logs -f my-pod -c my-container              # stream pod container logs (stdout, multi-container case)
+
 $ kubectl run -i --tty busybox --image=busybox -- sh  # Run pod as interactive shell
+
 $ kubectl attach my-pod -i                            # Attach to Running Container
+
 $ kubectl port-forward my-pod 5000:6000               # Forward port 6000 of Pod to your to 5000 on your local machine
+
 $ kubectl exec my-pod -- ls /                         # Run command in existing pod (1 container case)
+
 $ kubectl exec my-pod -c my-container -- ls /         # Run command in existing pod (multi-container case)
+
 $ kubectl top pod POD_NAME --containers               # Show metrics for a given pod and its containers
 
 
 **Interacting with Nodes and Cluster**
 
 $ kubectl cordon my-node                                                # Mark my-node as unschedulable
+
 $ kubectl drain my-node                                                 # Drain my-node in preparation for maintenance
+
 $ kubectl uncordon my-node                                              # Mark my-node as schedulable
+
 $ kubectl top node my-node                                              # Show metrics for a given node
+
 $ kubectl cluster-info                                                  # Display addresses of the master and services
+
 $ kubectl cluster-info dump                                             # Dump current cluster state to stdout
+
 $ kubectl cluster-info dump --output-directory=/path/to/cluster-state   # Dump current cluster state to /path/to/cluster-state
 
 **# If a taint with that key and effect already exists, its value is replaced as specified.**
@@ -576,12 +692,19 @@ To output details to your terminal window in a specific format, you can add eith
 **Output format	**		
 =============			
 -o=custom-columns=<spec>	#Print a table using a comma separated list of custom columns
+
 -o=custom-columns-file=<filename>	#Print a table using the custom columns template in the <filename> file
+
 -o=json		#Output a JSON formatted API object
+
 -o=jsonpath=<template>		#Print the fields defined in a jsonpath expression
+
 -o=jsonpath-file=<filename>		#Print the fields defined by the jsonpath expression in the <filename> file
+
 -o=name		#Print only the resource name and nothing else
+
 -o=wide		#Output in the plain-text format with any additional information, and for pods, the node name is included
+
 -o=yaml		#Output a YAML formatted API object
 
 
@@ -590,12 +713,21 @@ To output details to your terminal window in a specific format, you can add eith
 Kubectl verbosity is controlled with the -v or --v flags followed by an integer representing the log level. General Kubernetes logging conventions and the associated log levels are described here.
 
 **Verbosity	Description**
+
 --v=0	Generally useful for this to always be visible to a cluster operator.
+
 --v=1	A reasonable default log level if you don’t want verbosity.
+
 --v=2	Useful steady-state information about the service and important log messages that may correlate to significant changes in the system. This is the recommended default log level for most systems.
+
 --v=3	Extended information about changes.
+
 --v=4	Debug level verbosity.
+
 --v=6	Display requested resources.
+
 --v=7	Display HTTP request headers.
+
 --v=8	Display HTTP request contents.
+
 --v=9	Display HTTP request contents without truncation of contents.
