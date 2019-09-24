@@ -16,7 +16,8 @@ As shown, API server is a simple HTTP server handling create/read/update/delete(
 architecture diagram
 ![kubernetes_arch](https://user-images.githubusercontent.com/12938723/65451988-e8c41480-de5d-11e9-903f-e6c4406e3fe3.png)
 
-Kubernetes resource model
+**Kubernetes resource model**
+
 Kubernetes Infrastructure defines a resource for every purpose. Each resource is monitored and processed by a controller. When you define your application, it contains a collection of these resources. This collection will then be read by Controllers to build your applications actual backing instances. Some of resources that you may work with are listed below for your reference, for a full list you should go to https://kubernetes.io/docs/concepts/. In this class we will only use a few of them, like Pod, Deployment, etc.
 
 Config Maps holds configuration data for pods to consume.
@@ -42,10 +43,11 @@ _Relationship of pods, nodes, and containers_
 
 Kubernetes does not have the concept of an application. It has simple building blocks that you are required to compose. Kubernetes is a cloud-native platform where the internal resource model is the same as the end user resource model.
 
-Key resources
+**Key resources**
+
 A Pod is the smallest object model that you can create and run. You can add labels to a pod to identify a subset to run operations on. When you are ready to scale your application you can use the label to tell Kubernetes which Pod you need to scale. A Pod typically represent a process in your cluster. Pods contain at least one container that runs the job and additionally may have other containers in it called sidecars for monitoring, logging, etc. Essentially a Pod is a group of containers.
 
-When we talk about a application, we usually refer to group of Pods. Although an entire application can be run in a single Pod, we usually build multiple Pods that talk to each other to make a useful application. We will see why separating the application logic and backend database into separate Pods will scale better when we build an application shortly.
+When we talk about an application, we usually refer to a group of Pods. Although an entire application can be run in a single Pod, we usually build multiple Pods that talk to each other to make a useful application. We will see why separating the application logic and backend database into separate Pods will scale better when we build an application shortly.
 
 Services define how to expose your app as a DNS entry to have a stable reference. We use query based selector to choose which pods are supplying that service.
 
@@ -57,7 +59,7 @@ _Kubernetes application deployment workflow_
 ![](https://user-images.githubusercontent.com/12938723/65452086-190bb300-de5e-11e9-83a0-6ba1e1157ae0.png)
 
 
-deployment workflow
+**deployment workflow**
 
 User via "kubectl" deploys a new application. Kubectl sends the request to the API Server.
 API server receives the request and stores it in the data store (etcd). Once the request is written to data store, the API server is done with the request.
@@ -84,19 +86,20 @@ This architecture of Kubernetes makes it modular and scalable by creating an abs
 Figure 4: Nodes expose compute, networking and storage resources to applications.
 Figure 4: Nodes expose compute, networking and storage resources to applications.
 
-Key Design Principles
+**Key Design Principles**
+
 Kubernetes is designed on the principles of scalability, availability, security and portability. It optimizes the cost of infrastructure by efficiently distributing the workload across available resources. This section will highlight some of the key attributes of Kubernetes.
 
-Workload Scalability
+**Workload Scalability**
+
 Applications deployed in Kubernetes are packaged as microservices. These microservices are composed of multiple containers grouped as pods. Each container is designed to perform only one task. Pods can be composed of stateless containers or stateful containers. Stateless pods can easily be scaled on-demand or through dynamic auto-scaling. Kubernetes 1.4 supports horizontal pod auto-scaling, which automatically scales the number of pods in a replication controller based on CPU utilization. Future versions will support custom metrics for defining the auto-scale rules and thresholds.
 
 Hosted Kubernetes running on Google Cloud also supports cluster auto-scaling. When pods are scaled across all available nodes, Kubernetes coordinates with the underlying infrastructure to add additional nodes to the cluster.
 
-
-
 An application that is architected on microservices, packaged as containers and deployed as pods can take advantage of the extreme scaling capabilities of Kubernetes. Though this is mostly applicable to stateless pods, Kubernetes is adding support for persistent workloads, such as NoSQL databases and relational database management systems (RDBMS), through pet sets; this will enable scaling stateless applications such as Cassandra clusters and MongoDB replica sets. This capability will bring elastic, stateless web tiers and persistent, stateful databases together to run on the same infrastructure.
 
-High Availability
+**High Availability**
+
 Contemporary workloads demand availability at both the infrastructure and application levels. In clusters at scale, everything is prone to failure, which makes high availability for production workloads strictly necessary. While most container orchestration engines and PaaS offerings deliver application availability, Kubernetes is designed to tackle the availability of both infrastructure and applications.
 
 On the application front, Kubernetes ensures high availability by means of replica sets, replication controllers and pet sets. Operators can declare the minimum number of pods that need to run at any given point of time. If a container or pod crashes due to an error, the declarative policy can bring back the deployment to the desired configuration. Stateful workloads can be configured for high availability through pet sets.
@@ -105,14 +108,16 @@ For infrastructure availability, Kubernetes has support for a wide range of stor
 
 Each component of a Kubernetes cluster — etcd, API server, nodes— can be configured for high availability. Applications can take advantage of load balancers and health checks to ensure availability.
 
-Security
+**Security**
+
 Security in Kubernetes is configured at multiple levels. The API endpoints are secured through transport layer security (TLS), which ensures the user is authenticated using the most secure mechanism available. Kubernetes clusters have two categories of users — service accounts managed directly by Kubernetes, and normal users assumed to be managed by an independent service. Service accounts managed by the Kubernetes API are created automatically by the API server. Every operation that manages a process running within the cluster must be initiated by an authenticated user; this mechanism ensures the security of the cluster.
 
 Applications deployed within a Kubernetes cluster can leverage the concept of secrets to securely access data. A secret is a Kubernetes object that contains a small amount of sensitive data, such as a password, token or key, which reduces the risk of accidental exposure of data. Usernames and passwords are encoded in base64 before storing them within a Kubernetes cluster. Pods can access the secret at runtime through the mounted volumes or environment variables. The caveat is that the secret is available to all the users of the same cluster namespace.
 
-To allow or restrict network traffic to pods, network policies can be applied to the deployment. A network policy in Kubernetes is a specification of how selections of pods are allowed to communicate with each other and with other network endpoints. This is useful to obscure pods in a multi-tier deployment that shouldn’t be exposed to other applications.
+To allow or restrict network traffic to pods, network policies can be applied to the deployment. Network policy in Kubernetes is a specification of how selections of pods are allowed to communicate with each other and with other network endpoints. This is useful to obscure pods in a multi-tier deployment that shouldn’t be exposed to other applications.
 
-Portability
+**Portability**
+
 Kubernetes is designed to offer freedom of choice when choosing operating systems, container runtimes, processor architectures, cloud platforms and PaaS.
 
 A Kubernetes cluster can be configured on mainstream Linux distributions, including CentOS, CoreOS, Debian, Fedora, Red Hat Linux and Ubuntu. It can be deployed to run on local development machines; cloud platforms such as AWS, Azure and Google Cloud; virtualization environments based on KVM, vSphere and libvirt; and bare metal. Users can launch containers that run on Docker or rkt runtimes, and new container runtimes can be accommodated in the future.
@@ -121,16 +126,16 @@ Through federation, it’s also possible to mix and match clusters running acros
 
 
 ============================================================================================
-Kubernetes Cheat Sheet
+**Kubernetes Cheat Sheet**
 
-What is Kubernetes?
+**What is Kubernetes?**
 
 Kubernetes is a platform for managing containerized workloads. Kubernetes orchestrates computing, networking and storage to provide a seamless portability
 across infrastructure providers.
 
-Viewing Resource Information
+**Viewing Resource Information**
 
-Nodes
+**Nodes**
 
 $ kubectl get no
 $ kubectl get no -o wide
@@ -140,7 +145,7 @@ $ kubectl get node --selector=[label _name]
 $ kubectl get nodes -o jsonpath='{.items[*].status.addresses [?(@.type=="External IP")].address}'
 $ kubectl top node [node_name]
 
-Pods
+**Pods**
 
 $ kubectl get po
 $ kubectl get po -o wide
@@ -155,14 +160,14 @@ $ kubectl get ns
 $ kubectl get ns -o yaml
 $ kubectl describe ns
 
-Deployments
+**Deployments**
 
 $ kubectl get deploy
 $ kubectl describe deploy
 $ kubectl get deploy -o wide
 $ kubectl get deploy -o yaml
 
-Services
+**Services**
 
 $ kubectl get svc
 $ kubectl describe svc
@@ -170,7 +175,7 @@ $ kubectl get svc -o wide
 $ kubectl get svc -o yaml
 $ kubectl get svc --show-labels
 
-DaemonSets
+**DaemonSets**
 
 $ kubectl get ds
 $ kubectl get ds --all-namespaces
@@ -185,55 +190,57 @@ $ kubectl logs --tail =20 [pod_name]
 $ kubectl logs -f -c [container_name] [pod_name]
 $ kubectl logs [pod_name] > pod.log
 
-ServiceAccounts
+**ServiceAccounts**
 
 $ kubectl get sa
 $ kubectl get sa - o yaml
 $ kubectl get serviceaccounts default -o yaml > ./sa.yaml
 $ kubectl replace serviceaccount default -f ./sa.yaml
 
-ReplicaSets
+**ReplicaSets**
 
 $ kubectl get rs
 $ kubectl describe rs
 $ kubectl get rs -o wide
 $ kubectl get rs -o yaml
 
-Roles
+**Roles**
 
 $ kubectl get roles --all-namespaces
 $ kubectl get roles --all-namespaces -o yaml
 
-Secrets
+**Secrets**
 
 $ kubectl get secrets
 $ kubectl get secrets --all-namespaces
 $ kubectl get secrets -o yaml
 
-ConfigMaps
+**ConfigMaps**
 
 $ kubectl get cm
 $ kubectl get cm --all-namespaces
 $ kubectl get cm --all-namespaces -o yaml
 
-Ingress
+**Ingress**
 
 $ kubectl get ing
 $ kubectl get ing --all-namespaces
 
-PersistentVolume
+**PersistentVolume**
 
 $ kubectl get pv
 $ kubectl describe pv
 
-PersistentVolumeClaim
+**PersistentVolumeClaim**
 
 $ kubectl get pvc
 $ kubectl describe pvc
 
-------------------
 
-Cluster Introspection
+***
+
+
+**Cluster Introspection**
 
 kubectl get services                # List all services 
 kubectl get pods                    # List all pods
@@ -244,7 +251,7 @@ kubectl config view                 # Get the configuration
 kubectl describe node <node>        # Output information about a node
 
 
-Pod and Container Introspection
+**Pod and Container Introspection**
 
 kubectl get pods                         # List the current pods
 kubectl describe pod <name>              # Describe pod <name>
@@ -255,7 +262,7 @@ kubectl get svc                          # List the services
 kubectl describe svc <name>              # Describe service <name>
 
 
-Interacting with Pods
+**Interacting with Pods**
 
 kubectl run <name> --image=<image-name>                             # Launch a pod called <name> 
                                                                     # using image <image-name>
@@ -270,7 +277,7 @@ kubectl expose rc <name> --port=<external> --target-port=<internal> # Map port <
                                                                     # port <internal> on replication 
                                                                     # controller <name>
 
-Stopping Kubernetes
+**Stopping Kubernetes**
 
 kubectl delete pod <name>                                         # Delete pod <name>
 kubectl delete rc <name>                                          # Delete replication controller <name>
@@ -279,7 +286,7 @@ kubectl drain <n> --delete-local-data --force --ignore-daemonsets # Stop all pod
 kubectl delete node <name>                                        # Remove <node> from the cluster
 
 
-Debugging
+**Debugging**
 
 kubectl exec <service> <command> [-c <$container>] # execute <command> on <service>, optionally 
                                                    # selecting container <$container>
@@ -292,7 +299,7 @@ kubectl top node                                   # Show metrics for nodes
 kubectl top pod                                    # Show metrics for pods
 
 
-Administration
+**Administration**
 
 kubeadm init                                              # Initialize your master node
 kubeadm join --token <token> <master-ip>:<master-port>    # Join a node to your Kubernetes cluster
@@ -302,36 +309,39 @@ kubeadm reset                                             # Reset current state
 
 kubectl get secrets                                       # List all secrets
 
--------------------------------------
 
-Kubectl Autocomplete
+***
+
+
+**Kubectl Autocomplete**
 
 $ source <(kubectl completion bash) # setup autocomplete in bash, bash-completion package should be installed first.
 $ source <(kubectl completion zsh)  # setup autocomplete in zsh
 
-Kubectl Context and Configuration
+**Kubectl Context and Configuration**
 
 Set which Kubernetes cluster kubectl communicates with and modify configuration information. See Authenticating Across Clusters with kubeconfig documentation for detailed config file information.
 
 $ kubectl config view # Show Merged kubeconfig settings.
 
-# use multiple kubeconfig files at the same time and view merged config
+**use multiple kubeconfig files at the same time and view merged config**
 $ KUBECONFIG=~/.kube/config:~/.kube/kubconfig2 kubectl config view
 
-# Get the password for the e2e user
+**# Get the password for the e2e user**
 $ kubectl config view -o jsonpath='{.users[?(@.name == "e2e")].user.password}'
 
 $ kubectl config current-context              # Display the current-context
 $ kubectl config use-context my-cluster-name  # set the default context to my-cluster-name
 
-# add a new cluster to your kubeconf that supports basic auth
+**# add a new cluster to your kubeconf that supports basic auth**
 $ kubectl config set-credentials kubeuser/foo.kubernetes.com --username=kubeuser --password=kubepassword
 
-# set a context utilizing a specific username and namespace.
+**# set a context utilizing a specific username and namespace.**
 $ kubectl config set-context gce --user=cluster-admin --namespace=foo \
   && kubectl config use-context gce
 
-Creating Objects
+**Creating Objects**
+
 Kubernetes manifests can be defined in json or yaml. The file extension .yaml, .yml, and .json can be used.
 
 $ kubectl create -f ./my-manifest.yaml           # create resource(s)
@@ -342,7 +352,7 @@ $ kubectl run nginx --image=nginx                # start a single instance of ng
 $ kubectl explain pods,svc                       # get the documentation for pod and svc manifests
 
 
-# Create multiple YAML objects from stdin
+**# Create multiple YAML objects from stdin**
 
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
@@ -371,7 +381,7 @@ spec:
 EOF
 
 
-# Create a secret with several keys
+**# Create a secret with several keys**
 
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
@@ -386,41 +396,40 @@ EOF
 
 
 
-Viewing, Finding Resources
+**Viewing, Finding Resources**
 
-# Get commands with basic output
+_**# Get commands with basic output**_
 $ kubectl get services                          # List all services in the namespace
 $ kubectl get pods --all-namespaces             # List all pods in all namespaces
 $ kubectl get pods -o wide                      # List all pods in the namespace, with more details
 $ kubectl get deployment my-dep                 # List a particular deployment
 
-# Describe commands with verbose output
+_**# Describe commands with verbose output**_
 $ kubectl describe nodes my-node
 $ kubectl describe pods my-pod
 
 $ kubectl get services --sort-by=.metadata.name # List Services Sorted by Name
 
-# List pods Sorted by Restart Count
+_**# List pods Sorted by Restart Count**_
 $ kubectl get pods --sort-by='.status.containerStatuses[0].restartCount'
 
-# Get the version label of all pods with label app=cassandra
+_**# Get the version label of all pods with label app=cassandra**_
 $ kubectl get pods --selector=app=cassandra rc -o \
   jsonpath='{.items[*].metadata.labels.version}'
 
-# Get ExternalIPs of all nodes
+_**# Get ExternalIPs of all nodes**_
 $ kubectl get nodes -o jsonpath='{.items[*].status.addresses[?(@.type=="ExternalIP")].address}'
 
-# List Names of Pods that belong to Particular RC
+**_# List Names of Pods that belong to Particular RC_**
 # "jq" command useful for transformations that are too complex for jsonpath
 $ sel=${$(kubectl get rc my-rc --output=json | jq -j '.spec.selector | to_entries | .[] | "\(.key)=\(.value),"')%?}
 $ echo $(kubectl get pods --selector=$sel --output=jsonpath={.items..metadata.name})
 
-# Check which nodes are ready
+_**# Check which nodes are ready**_
 $ JSONPATH='{range .items[*]}{@.metadata.name}:{range @.status.conditions[*]}{@.type}={@.status};{end}{end}' \
  && kubectl get nodes -o jsonpath=$JSONPATH | grep "Ready=True"
 
-
-Updating Resources
+_**Updating Resources**_
 
 $ kubectl rolling-update frontend-v1 -f frontend-v2.json           # Rolling update pods of frontend-v1
 $ kubectl rolling-update frontend-v1 frontend-v2 --image=image:v2  # Change the name of the resource and update the image
@@ -428,13 +437,13 @@ $ kubectl rolling-update frontend --image=image:v2                 # Update the 
 $ kubectl rolling-update frontend-v1 frontend-v2 --rollback        # Abort existing rollout in progress
 $ cat pod.json | kubectl replace -f -                              # Replace a pod based on the JSON passed into stdin
 
-# Force replace, delete and then re-create the resource. Will cause a service outage.
+_**# Force replace, delete and then re-create the resource. Will cause a service outage.**_
 $ kubectl replace --force -f ./pod.json
 
-# Create a service for a replicated nginx, which serves on port 80 and connects to the containers on port 8000
+_**# Create a service for a replicated nginx, which serves on port 80 and connects to the containers on port 8000**_
 $ kubectl expose rc nginx --port=80 --target-port=8000
 
-# Update a single-container pod's image version (tag) to v4
+**_# Update a single-container pod's image version (tag) to v4_**
 $ kubectl get pod mypod -o yaml | sed 's/\(image: myimage\):.*$/\1:v4/' | kubectl replace -f -
 
 $ kubectl label pods my-pod new-label=awesome                      # Add a Label
@@ -442,35 +451,36 @@ $ kubectl annotate pods my-pod icon-url=http://goo.gl/XXBTWq       # Add an anno
 $ kubectl autoscale deployment foo --min=2 --max=10                # Auto scale a deployment "foo"
 
 
-Patching Resources
-Patch a resource(s) with a strategic merge patch.
+**Patching Resources**
+**Patch a resource(s) with a strategic merge patch.**
 
 $ kubectl patch node k8s-node-1 -p '{"spec":{"unschedulable":true}}' # Partially update a node
 
-# Update a container's image; spec.containers[*].name is required because it's a merge key
+**# Update a container's image; spec.containers[*].name is required because it's a merge key**
 $ kubectl patch pod valid-pod -p '{"spec":{"containers":[{"name":"kubernetes-serve-hostname","image":"new image"}]}}'
 
-# Update a container's image using a json patch with positional arrays
+**# Update a container's image using a json patch with positional arrays**
 $ kubectl patch pod valid-pod --type='json' -p='[{"op": "replace", "path": "/spec/containers/0/image", "value":"new image"}]'
-Editing Resources
-The edit any API resource in an editor.
+
+**Editing Resources**
+_**The edit any API resource in an editor.**_
 
 $ kubectl edit svc/docker-registry                      # Edit the service named docker-registry
 $ KUBE_EDITOR="nano" kubectl edit svc/docker-registry   # Use an alternative editor
 
-Scaling Resources
+**Scaling Resources**
 $ kubectl scale --replicas=3 rs/foo                                 # Scale a replicaset named 'foo' to 3
 $ kubectl scale --replicas=3 -f foo.yaml                            # Scale a resource specified in "foo.yaml" to 3
 $ kubectl scale --current-replicas=2 --replicas=3 deployment/mysql  # If the deployment named mysql's current size is 2, scale mysql to 3
 $ kubectl scale --replicas=5 rc/foo rc/bar rc/baz                   # Scale multiple replication controllers
 
-Deleting Resources
+**Deleting Resources**
 $ kubectl delete -f ./pod.json                      # Delete a pod using the type and name specified in pod.json
 $ kubectl delete pod,service baz foo                # Delete pods and services with same names "baz" and "foo"
 $ kubectl delete pods,services -l name=myLabel      # Delete pods and services with label name=myLabel
 $ kubectl -n my-ns delete po,svc --all              # Delete all pods and services in namespace my-ns
 
-Interacting with running Pods
+**Interacting with running Pods**
 $ kubectl logs my-pod                                 # dump pod logs (stdout)
 $ kubectl logs my-pod -c my-container                 # dump pod container logs (stdout, multi-container case)
 $ kubectl logs -f my-pod                              # stream pod logs (stdout)
@@ -483,7 +493,8 @@ $ kubectl exec my-pod -c my-container -- ls /         # Run command in existing 
 $ kubectl top pod POD_NAME --containers               # Show metrics for a given pod and its containers
 
 
-Interacting with Nodes and Cluster
+**Interacting with Nodes and Cluster**
+
 $ kubectl cordon my-node                                                # Mark my-node as unschedulable
 $ kubectl drain my-node                                                 # Drain my-node in preparation for maintenance
 $ kubectl uncordon my-node                                              # Mark my-node as schedulable
@@ -492,15 +503,14 @@ $ kubectl cluster-info                                                  # Displa
 $ kubectl cluster-info dump                                             # Dump current cluster state to stdout
 $ kubectl cluster-info dump --output-directory=/path/to/cluster-state   # Dump current cluster state to /path/to/cluster-state
 
-# If a taint with that key and effect already exists, its value is replaced as specified.
+**# If a taint with that key and effect already exists, its value is replaced as specified.**
 $ kubectl taint nodes foo dedicated=special-user:NoSchedule
 
-
-Resource types
+**Resource types**
 The following table includes a list of all the supported resource types and their abbreviated aliases.
 
-Resource type	Abbreviated alias
-=============	=================
+_**Resource type	Abbreviated alias**_
+**=============   	=================**
 clusters	
 
 componentstatuses	cs
@@ -560,11 +570,11 @@ storageclasses
 thirdpartyresources	
 
 
-Formatting output
+_**Formatting output**_
 -----------------
 To output details to your terminal window in a specific format, you can add either the -o or -output flags to a supported kubectl command.
 
-Output format			
+**Output format	**		
 =============			
 -o=custom-columns=<spec>	#Print a table using a comma separated list of custom columns
 -o=custom-columns-file=<filename>	#Print a table using the custom columns template in the <filename> file
@@ -576,11 +586,11 @@ Output format
 -o=yaml		#Output a YAML formatted API object
 
 
-Kubectl output verbosity and debugging
+**Kubectl output verbosity and debugging**
 ========================
 Kubectl verbosity is controlled with the -v or --v flags followed by an integer representing the log level. General Kubernetes logging conventions and the associated log levels are described here.
 
-Verbosity	Description
+**Verbosity	Description**
 --v=0	Generally useful for this to always be visible to a cluster operator.
 --v=1	A reasonable default log level if you don’t want verbosity.
 --v=2	Useful steady-state information about the service and important log messages that may correlate to significant changes in the system. This is the recommended default log level for most systems.
