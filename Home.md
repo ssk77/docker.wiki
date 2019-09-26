@@ -194,20 +194,20 @@ docker build . 			#The docker build command builds Docker images from a Dockerfi
 
 > BELOW IS DOCKER BUILD PROCESS:
 
-> root@subhash5480:/workspace/dockers/redis-image# docker build .
-> Sending build context to Docker daemon  2.048kB
-> Step 1/4 : FROM alpine
->  ---> 196d12cf6ab1
-> Step 2/4 : RUN apk add --update gcc
->  ---> Using cache
->  ---> 6cb646b63f7f
-> Step 3/4 : RUN apk add --update redis
->  ---> Using cache
->  ---> f05e51937f11
-> Step 4/4 : CMD ["redis-server"]
->  ---> Using cache
->  ---> acd813a841db
-> Successfully built acd813a841db <-This is image ID
+> root@subhash5480:/workspace/dockers/redis-image# docker build .\
+> Sending build context to Docker daemon  2.048kB \
+> Step 1/4 : FROM alpine \
+>  ---> 196d12cf6ab1 \
+> Step 2/4 : RUN apk add --update gcc \
+>  ---> Using cache \
+>  ---> 6cb646b63f7f \
+> Step 3/4 : RUN apk add --update redis \
+>  ---> Using cache \
+>  ---> f05e51937f11 \
+> Step 4/4 : CMD ["redis-server"] \
+>  ---> Using cache \
+>  ---> acd813a841db \
+> Successfully built acd813a841db <-This is image ID \
 
 We can create the Container by using the above image ID.
 
