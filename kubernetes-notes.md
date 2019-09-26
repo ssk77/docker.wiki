@@ -59,20 +59,35 @@ _Kubernetes application deployment workflow_
 ![](https://user-images.githubusercontent.com/12938723/65452086-190bb300-de5e-11e9-83a0-6ba1e1157ae0.png)
 
 
-**deployment workflow**
+# **deployment workflow** 
+_**Client/master**_
+1. User via "kubectl" deploys a new application. 
 
-User via "kubectl" deploys a new application. Kubectl sends the request to the API Server.
-API server receives the request and stores it in the data store (etcd). Once the request is written to data store, the API server is done with the request.
-Watchers detects the resource changes and send a notification to controller to act upon it
-Controller detects the new app and creates new pods to match the desired number# of instances. Any changes to the stored model will be picked up to create or delete Pods.
-Scheduler assigns new pods to a Node based on a criteria. Scheduler makes decisions to run Pods on specific Nodes in the cluster. Scheduler modifies the model with the node information.
-Kubelet on a node detects a pod with an assignment to itself, and deploys the requested containers via the container runtime (e.g. Docker). Each Node watches the storage to see what pods it is assigned to run. It takes necessary actions on resource assigned to it like create/delete Pods.
-Kubeproxy manages network traffic for the pods – including service discovery and load-balancing. Kubeproxy is responsible for communication between Pods that want to interact.
+2. Kubectl sends the request to the API Server.
+
+**_On Master_**
+
+3. **API server** receives the request and stores it in the **data store (etcd).** 
+> Once the request is written to data store, the API server is done with the request.
+
+4. **Watchers** detects the resource changes and send a notification to the **controller** to act upon it.
+
+5. The **controller** detects the new app and creates new pods to match the desired number# of instances. Any changes to the stored model will be picked up to create or delete Pods.
+
+6. The **scheduler** assigns new pods to a Node based on criteria. 
+
+7. The **scheduler** makes decisions to run Pods on specific Nodes in the cluster. Scheduler modifies the model with the node information.
+
+**_Workers/Nodes_**
+
+8. **Kubelet on a node** detects a pod with an assignment to itself and deploys the requested containers via the container runtime (e.g. Docker). Each Node watches the storage to see what pods it is assigned to run. It takes necessary actions on resource assigned to it like create/delete Pods.
+
+9. **Kubeproxy** manages network traffic for the pods – including service discovery and load-balancing. Kubeproxy is responsible for communication between Pods that want to interact.
 
 
 A pod is a collection of one or more containers. The pod serves as Kubernetes’ core unit of management. Pods act as the logical boundary for containers sharing the same context and resources. The grouping mechanism of pods make up for the differences between containerization and virtualization by making it possible to run multiple dependent processes together. At runtime, pods can be scaled by creating replica sets, which ensure that the deployment always runs the desired number of pods.
 
-Replica sets deliver the required scale and availability by maintaining a pre-defined set of pods at all times. A single pod or a replica set can be exposed to the internal or external consumers via services. Services enable the discovery of pods by associating a set of pods to a specific criterion. Pods are associated to services through key-value pairs called labels and selectors. Any new pod with labels that match the selector will automatically be discovered by the service. This architecture provides a flexible, loosely-coupled mechanism for service discovery.
+Replica sets deliver the required scale and availability by maintaining a pre-defined set of pods at all times. A single pod or a replica set can be exposed to internal or external consumers via services. Services enable the discovery of pods by associating a set of pods to a specific criterion. Pods are associated to services through key-value pairs called labels and selectors. Any new pod with labels that match the selector will automatically be discovered by the service. This architecture provides a flexible, loosely-coupled mechanism for service discovery.
 
 Figure 3: The master is responsible for exposing the API, scheduling the deployments and managing the overall cluster. 
 Figure 3: The master is responsible for exposing the API, scheduling the deployments and managing the overall cluster.
