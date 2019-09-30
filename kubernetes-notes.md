@@ -748,3 +748,4 @@ Kubectl verbosity is controlled with the -v or --v flags followed by an integer 
 --v=9	Display HTTP request contents without truncation of contents.
 
 ***
+https://github.com/ssk77/docker/files/3672498/cheatsheet-kubernetes-A4.pdf
