@@ -381,3 +381,62 @@ Orchestration is used for controlling and automating many tasks for the containe
 DOCKER COMMANDS + EXAMPLE + EXPLAINATION
 =========================================
 
+
+**# Pushing and Pulling to and from Docker Hub**
+===================================================
+Docker Hub is the place where open Docker images are stored. 
+
+**docker run --rm -p 8787:8787 rocker/verse**
+
+the software first checked if this image is available on your computer and since it wasn’t it downloaded the image from Docker Hub. 
+
+If you just want to **pull the image but not run it**, you can also do
+
+**docker pull rocker/verse**
+
+**Getting an image to Docker Hub**
+
+sign up for an account on https://hub.docker.com/
+
+Log in on https://hub.docker.com/
+Click on Create Repository.
+Choose a name (e.g. verse_gapminder) and a description for your repository and click Create.
+
+Log into the Docker Hub from the command line
+
+**docker login --username=yourhubusername --email=youremail@company.com**
+
+just with your own user name and email that you used for the account.
+
+**Check the image ID using**
+
+**docker images**
+
+and what you will see will be similar to
+
+REPOSITORY              TAG       IMAGE ID         CREATED           SIZE
+verse_gapminder_gsl     latest    023ab91c6291     3 minutes ago     1.975 GB
+verse_gapminder         latest    bb38976d03cf     13 minutes ago    1.955 GB
+rocker/verse            latest    0168d115f220     3 days ago        1.954 GB
+
+and **tag your image**
+
+**docker tag bb38976d03cf yourhubusername/verse_gapminder:firsttry**
+
+The number must match the image ID and :firsttry is the tag.
+
+**Push your image to the repository** you created
+
+**docker push yourhubusername/verse_gapminder**
+
+Your image is now available for everyone to use.
+
+**Saving and loading images**
+
+To save a Docker image after you have pulled, committed or built it you use the docker save command. For example, lets save a local copy of the verse_gapminder docker image we made:
+
+**docker save verse_gapminder > verse_gapminder.tar**
+
+If we want to load that Docker container from the archived tar file in the future, we can use the docker load command:
+
+**docker load --input verse_gapminder.tar**
