@@ -147,6 +147,10 @@ Through federation, it’s also possible to mix and match clusters running acros
 
 Kubernetes is a platform for managing containerized workloads. Kubernetes orchestrates computing, networking and storage to provide seamless portability across infrastructure providers.
 
+**kubectl apply vs kubectl create**
+apply - makes incremental changes \
+create - overwrites all changes \
+
 **Viewing Resource Information**
 
 **Nodes**
