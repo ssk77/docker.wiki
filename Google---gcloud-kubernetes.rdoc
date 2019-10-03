@@ -188,3 +188,26 @@ kubectl delete service hello-web
 Delete the container cluster: This step will delete the resources that make up the container cluster, such as the compute instances, disks and network resources.
 
 gcloud container clusters delete hello-cluster
+
+=======================================================================
+error: failed to discover supported resources kubernetes google cloud platform
+
+List all the available clusters,
+
+$ gcloud container clusters list
+Depending upon how you have configured the cluster, if the cluster location is configured for a specific zone then,
+
+$ gcloud container clusters get-credentials <cluster_name> --ZONE <location>
+or if the location is configured for a region then,
+
+$ gcloud container clusters get-credentials <cluster_name> --REGION <location>
+The above command will update your kubectl config file $HOME/.kube/config
+
+Now, the tricky part. If you have more than one cluster that you have configured, then your $HOME/.kube/config will have two or more entries. You can verify it by doing a cat command on the config file.
+To select a particular context/cluster, you need to run the following commands
+
+$ kubectl config get-contexts -o=name // will give you a list of available contexts
+
+$ kubectl config use-context <CONTEXT_NAME>
+
+$ kubectl config set-context <CONTEXT_NAME>
