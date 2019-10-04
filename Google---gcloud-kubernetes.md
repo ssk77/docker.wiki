@@ -15,6 +15,11 @@ Then:
 **gcloud config configurations list**
 
 ***
+**gcloud init**
+
+This will list all your projects and give you the option to change current project settings, add a new project configuration or switch:
+
+***
 
 **_Deploying a containerized web application_**
 
