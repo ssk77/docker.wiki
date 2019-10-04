@@ -1,4 +1,18 @@
-**gcloud config set project my-project**
+You should actually use the project ID and not the name as the other answers imply.
+
+Example:
+
+**gcloud projects list**
+
+PROJECT_ID              NAME                  PROJECT_NUMBER
+something-staging-2587  something-staging     804012817122
+something-production-24 something-production  392181605736
+Then:
+
+**gcloud config set project something-staging-2587**
+
+***
+
 
 **_Deploying a containerized web application_**
 
