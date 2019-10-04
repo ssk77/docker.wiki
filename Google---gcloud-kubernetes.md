@@ -1,3 +1,5 @@
+**gcloud config set project my-project**
+
 **_Deploying a containerized web application_**
 
 This tutorial shows you how to package a web application in a Docker container image, and run that container image on a Google Kubernetes Engine cluster as a load-balanced set of replicas that can scale to the needs of your users.
