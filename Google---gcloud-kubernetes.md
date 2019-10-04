@@ -12,7 +12,9 @@ Then:
 **gcloud config set project something-staging-2587**
 
 ***
+**gcloud config configurations list**
 
+***
 
 **_Deploying a containerized web application_**
 
