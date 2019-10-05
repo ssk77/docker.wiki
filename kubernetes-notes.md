@@ -758,8 +758,14 @@ https://github.com/ssk77/docker/files/3672498/cheatsheet-kubernetes-A4.pdf
 **Pod Errors debug and solutions:**
 
 **ImageInspectError**
+  After addressing the root cause as found in **kubectl describe** , removed the related image of the pod.
+ ** docker images**
+  **docker rmi _image_id_**
 
 **CrashLoopBackOff**
+  After addressing the root cause as found in **kubectl describe** , removed the related image of the pod.
+ ** docker images**
+  **docker rmi _image_id_**
 
 **Evicted**
 ***
