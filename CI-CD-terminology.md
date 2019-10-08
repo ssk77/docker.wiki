@@ -26,3 +26,10 @@ Helm provides this functionality through the following components:
 * A companion server component, tiller, that runs on your Kubernetes cluster, listens for commands from helm, and handles the configuration and deployment of software releases on the cluster.
 * The Helm packaging format, called charts.
 * An official curated charts repository with prepackaged charts for popular open-source software projects.
+
+***
+**Garbage Collection**
+
+The role of the Kubernetes garbage collector is to delete certain objects that once had an owner, but no longer have an owner.
+
+Some Kubernetes objects are owners of other objects. For example, a ReplicaSet is the owner of a set of Pods.
