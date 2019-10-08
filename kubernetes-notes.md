@@ -282,6 +282,10 @@ kubectl get secrets --all-namespaces
 kubectl get secrets -o yaml
 
 **ConfigMaps**
+_ConfigMap allows you to share files between containers inside a Pod. Since, Container files are ephemeral, which can be problematic for some applications. Should a container be restarted the files will be lost. ConfigMap is basically a set of key-value pairs. This data can be made available so that a Pod
+can read the data as environment variables or configuration data. A ConfigMap is similar to a **Secret**,
+
+There are three different ways a ConfigMap can ingest data, from a literal value, from a file or from a directory of files.
 
 kubectl get cm
 
