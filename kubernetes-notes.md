@@ -300,6 +300,13 @@ kubectl get ing
 kubectl get ing --all-namespaces
 
 **PersistentVolume**
+PVs are resources in the cluster. PVCs are requests for those resources and also act as claim checks to the resource.
+
+So a _**persistent volume (PV)**_ is the "physical" volume on the host machine that stores your persistent data. A _**persistent volume claim (PVC)**_ is a request for the platform to create a PV for you, and you attach PVs to your pods via a PVC.
+
+Something akin to
+
+Pod -> PVC -> PV -> Host machine
 
 kubectl get pv
 
